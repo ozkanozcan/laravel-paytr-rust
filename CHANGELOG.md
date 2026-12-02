@@ -1,0 +1,26 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows
+[Semantic Versioning](https://semver.org/) (0.x releases may change the API between minor versions).
+
+## [0.1.0] - 2026-12-02
+
+First release: PayTR iFrame API payments for Laravel Rust. Not affiliated with PayTR.
+
+### Added
+
+- `PaytrClient`: `get_token` (`/odeme/api/get-token`), `refund` (`/odeme/iade`, optional `reference_no` kept out of
+  the token), `status` (`/odeme/durum-sorgu`, lenient parsing of amounts and refunds) and `verify_callback`.
+- `Signer` with the four documented token formulas; the callback hash is compared in constant time over the raw
+  values. Checked against vectors produced independently with PHP.
+- Validated types: `Money` (minor units, no floats), `MerchantOid` (1-64 alphanumeric), `Basket` (PHP-compatible
+  JSON, base64), `Currency`, `Lang`, `ReferenceNo`, and `PaymentRequest` checks for email, public IP, instalments and
+  customer fields.
+- Typed errors with PayTR's codes: `RefundErrorCode`, `StatusErrorCode`, `FailedReason`, `Error::TokenRejected`.
+  The merchant key and salt never appear in errors, logs or `Debug` output.
+- `IframeToken::html` / `html_with_nonce`: the escaped iframe markup with PayTR's resizer script.
+- `laravel` feature (default): `PaytrConfig` section (`PAYTR_*` variables), `PaytrServiceProvider`, the
+  `paytr_payments` table and `PaytrPayment` model, `handle_callback` and the `VerifyPaytrCallback` middleware,
+  `PaymentSucceeded` / `PaymentFailed` events fired once per `merchant_oid`, and the `checkout_html`, `checkout_json`
+  and `checkout_redirect` helpers. Backend features `sqlite` (default), `postgres` and `mysql`.
