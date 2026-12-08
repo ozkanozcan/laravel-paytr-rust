@@ -10,7 +10,7 @@ and [`furkanmeclis/laravel-paytr`](https://packagist.org/packages/furkanmeclis/l
 **Not affiliated with PayTR.** PayTR is a trademark of its owner. This crate is built from PayTR's public developer
 documentation at [dev.paytr.com](https://dev.paytr.com).
 
-> **Beta notice.** Laravel Rust (`laravel-rust` 0.2.x) is pre-1.0 and its API may change. All framework code lives in
+> **Beta notice.** Laravel Rust (`laravel-rust` 0.3.x) is pre-1.0 and its API may change. All framework code lives in
 > the `integration` module behind the `laravel` feature, so a framework change only touches that layer. The PayTR
 > client, signer and callback verifier do not depend on the framework.
 
